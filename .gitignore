@@ -1,0 +1,10 @@
+# Simulation outputs
+*.vcd
+simulation
+simulation.exe
+
+# GTKWave save files
+*.gtkw
+
+# VS Code settings
+.vscode/
