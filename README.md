@@ -50,11 +50,19 @@ The TX shifts out bits LSB-first on each baud tick. The RX detects the start bit
 
 ## Verification
 
+### Baud Rate Generator
+
+Verified: correct tick frequency, consistent period across simulation time
+
+![Baud Generator Waveform](waveforms/baud_generator.png)
+
+---
+
 ### UART Transmitter
 
 Verified: start bit generation · LSB-first data shifting · stop bit · `tx_busy` de-assertion
 
-![UART TX Waveform](waveforms/uart_tx_waveform.png)
+![UART TX Waveform](waveforms/uart_tx.png)
 
 ---
 
@@ -62,7 +70,7 @@ Verified: start bit generation · LSB-first data shifting · stop bit · `tx_bus
 
 Verified: start bit detection · serial-to-parallel shift register · correct received byte · `rx_done` pulse
 
-![UART RX Waveform](waveforms/uart_rx_waveform.png)
+![UART RX Waveform](waveforms/uart_rx.png)
 
 ---
 
@@ -70,7 +78,7 @@ Verified: start bit detection · serial-to-parallel shift register · correct re
 
 TX output connected directly to RX input — verifies complete end-to-end serial communication between both modules.
 
-![UART Loopback Waveform](waveforms/uart_loopback_waveform.png)
+![UART Loopback Waveform](waveforms/uart_loopback.png)
 
 > **Note on sampling:** This implementation samples on the baud tick rather than mid-bit, which is a known simplification for educational purposes. In a production UART, the receiver samples near the center of each bit period to maximize noise margin. Mid-bit sampling is planned as a future enhancement.
 
@@ -115,52 +123,3 @@ gtkwave uart_tx.vcd
 
 **Deepthi Dharmendra** — Electronics and Communication Engineering  
 [GitHub](https://github.com/deepthidharmendra) · [LinkedIn](https://www.linkedin.com/in/deepthi-dharmendra-19291927b/)
-In production UART designs, the receiver samples near the center of each bit (mid-bit sampling), eliminating this timing issue. Implementing a production-grade UART receiver is planned as a future enhancement.
-
----
-
-# Tools Used
-
-- Verilog HDL
-- Icarus Verilog
-- GTKWave
-- Git
-- GitHub
-
----
-
-# Future Improvements
-
-- Mid-bit sampling receiver
-- Baud rate generator
-- Configurable baud rate
-- Parity support
-- Multiple stop bits
-- TX FIFO
-- RX FIFO
-- APB interface
-- AXI-Lite interface
-
----
-
-# Concepts Learned
-
-- RTL Design
-- Finite State Machines
-- Shift Registers
-- Counters
-- UART Protocol
-- Non-blocking Assignments
-- Testbench Development
-- Waveform Debugging
-- Git & GitHub
-
----
-
-# Author
-
-**Deepthi Dharmendra**
-
-Electronics and Communication Engineering
-
-
